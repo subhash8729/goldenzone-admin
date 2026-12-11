@@ -87,7 +87,6 @@ export default function SiteSettingsPage() {
           type="button"
           onClick={() => setActiveTab('settings')}
           style={{
-            border: 'none',
             padding: '8px 16px',
             borderRadius: '6px',
             fontSize: '0.82rem',
@@ -105,7 +104,6 @@ export default function SiteSettingsPage() {
           type="button"
           onClick={() => setActiveTab('enquiries')}
           style={{
-            border: 'none',
             padding: '8px 16px',
             borderRadius: '6px',
             fontSize: '0.82rem',

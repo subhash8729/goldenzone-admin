@@ -1,16 +1,18 @@
 import axios from 'axios';
 
 // Normalize API base URL: ensure it handles with or without trailing slashes and /api suffix
+export const DEFAULT_BACKEND_ORIGIN = 'https://backend.goldenzone.in';
+
 function getBaseUrl() {
-  let url = import.meta.env.VITE_API_URL;
+  let url = import.meta.env.VITE_API_URL || DEFAULT_BACKEND_ORIGIN;
   if (!url) {
-    return '/api';
+    return `${DEFAULT_BACKEND_ORIGIN}/api`;
   }
   url = url.trim();
   if (url.endsWith('/')) {
     url = url.slice(0, -1);
   }
-  // If user passed e.g. http://localhost:5000 or https://goldenzone.in without /api
+  // If user passed e.g. https://backend.goldenzone.in without /api
   if (url.startsWith('http') && !url.endsWith('/api')) {
     url = `${url}/api`;
   }

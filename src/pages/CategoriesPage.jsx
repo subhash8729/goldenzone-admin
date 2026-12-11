@@ -62,7 +62,7 @@ export default function CategoriesPage() {
         name: editingCategory.name.trim(),
         description: editingCategory.description ? editingCategory.description.trim() : null,
         image_url: editingCategory.image_url ? editingCategory.image_url.trim() : null,
-        is_active: editingCategory.is_active ? 1 : 0
+        is_active: Boolean(editingCategory.is_active)
       });
       setEditingCategory(null);
       fetchCategories();
